@@ -172,8 +172,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-def compute_fetchallposts_backoff(attempt: int, base_delay: float = 1.5) -> float:
-    """Calculate bounded retry delay for fetch_all_posts operations."""
-    safe_attempt = max(0, min(int(attempt), 6))
-    return round(base_delay * (2 ** safe_attempt), 2)
